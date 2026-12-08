@@ -20,10 +20,18 @@ const FIELDS = [
   { name: 'created_at', type: 'TIMESTAMP', mode: 'REQUIRED' },
 ];
 
+function gcpCredentials() {
+  const json = process.env.GCP_CREDENTIALS_JSON;
+  return json ? JSON.parse(json) : undefined;
+}
+
 @Injectable()
 export class BigQueryReportRepository implements ReportRepository {
   private readonly dataset = requireEnv('BQ_DATASET');
-  private readonly bigquery = new BigQuery({ projectId: requireEnv('GCP_PROJECT_ID') });
+  private readonly bigquery = new BigQuery({ 
+    projectId: requireEnv('GCP_PROJECT_ID'),
+    credentials: gcpCredentials(),
+  });
 
   async replaceAll(rows: ReportRow[]): Promise<void> {
     const file = join(tmpdir(), `expenses-${randomUUID()}.jsonl`);
