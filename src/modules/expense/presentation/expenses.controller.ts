@@ -40,8 +40,6 @@ export class ExpensesController {
     @Param('id', ParseIntPipe) id: number,  
     @Body() request: { status: Status }
   ) {
-    console.log("------------------------------STATUS------------------------------")
-    console.log(request.status)
     return this.updateStatusUseCase.execute(id, request.status);
   }
 }
