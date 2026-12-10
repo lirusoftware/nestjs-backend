@@ -10,7 +10,10 @@ export function createKnex(): Knex {
       database: requireEnv('DB_NAME'),
       user: requireEnv('DB_USER'),
       password: requireEnv('MSSQL_SA_PASSWORD'),
-      options: { encrypt: true, trustServerCertificate: true },
+      options: { 
+        encrypt: true, 
+        trustServerCertificate: process.env.DB_TRUST_CERT === 'true' 
+      },
     },
     pool: { min: 0, max: 10 },
   });
