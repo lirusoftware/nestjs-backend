@@ -1,0 +1,18 @@
+trigger:
+  branches:
+    include:
+      - main
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: Docker@2
+    inputs:
+      command: buildAndPush
+      containerRegistry: ghcr-conexion              # ← la conexión del paso 1b; aquí se saca "ghcr.io"
+      repository: lirusoftware/nestjs-backend       # ← dueño/nombre de la imagen
+      tags: |
+        $(Build.BuildId)                          
+        latest
