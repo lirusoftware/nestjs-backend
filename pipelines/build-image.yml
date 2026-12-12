@@ -14,5 +14,5 @@ steps:
       containerRegistry: ghcr-conexion              # ← la conexión del paso 1b; aquí se saca "ghcr.io"
       repository: lirusoftware/nestjs-backend       # ← dueño/nombre de la imagen
       tags: |
-        $(Build.BuildId)                          
+        $(Build.BuildId)
         latest
